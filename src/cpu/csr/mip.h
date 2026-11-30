@@ -15,11 +15,9 @@ class MIPReg
   public:
     explicit MIPReg(mem::devices::Clint* clint, const size_t hart_id) : hart_id(hart_id), clint_ptr(clint) {}
 
-    // Only software interrupts should be writable
-    // clang-format off
-    static constexpr uint64_t MIP_WRITE_MASK = 1 << InterruptType::MACHINE_SOFTWARE
-                                             | 1 << InterruptType::SUPERVISOR_SOFTWARE;
-    // clang-format on
+    // Only supervisor software interrupts should be writable
+    // Machine software interrupts should be set through the CLINT.
+    static constexpr uint64_t MIP_WRITE_MASK = 1 << InterruptType::SUPERVISOR_SOFTWARE;
 
     [[nodiscard]]
     uint64_t read() const
