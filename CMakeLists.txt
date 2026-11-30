@@ -35,7 +35,7 @@ target_compile_options(test_execute PRIVATE -freflection)
 # The harness self-registers tests and reports them via --list; after every
 # build we regenerate a file of add_test() calls, which CTest sources at test
 # time (TEST_INCLUDE_FILES). Adding a TEST(...) in C++ needs no CMake re-run.
-set(test_execute_discovered ${CMAKE_CURRENT_BINARY_DIR}/test/isa/discover_tests.cmake)
+set(test_execute_discovered ${CMAKE_CURRENT_BINARY_DIR}/discovered_tests.cmake)
 
 # Must exist before the first build so ctest doesn't error on the include.
 if (NOT EXISTS ${test_execute_discovered})
