@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <cassert>
 #include <cstdint>
 
 namespace riscv_emu::cpu {
@@ -64,7 +65,13 @@ class MStatusReg
 
     void set_mpp(const uint8_t mode)
     {
+        assert(is_valid_mpp_mode(mode));
         raw = (raw & ~(0b11ul << MPP)) | (uint64_t{mode & 0b11u} << MPP);
+    }
+
+    static bool is_valid_mpp_mode(const uint8_t mode)
+    {
+        return mode == 0 || mode == 1 || mode == 3;
     }
 
     [[nodiscard]]
@@ -99,6 +106,9 @@ class MStatusReg
     void write(const uint64_t value)
     {
         raw = (value & MSTATUS_WRITE_MASK) | (raw & ~MSTATUS_WRITE_MASK);
+        if (!is_valid_mpp_mode(value)) {
+            set_mpp(0);
+        }
     }
 
   private:
